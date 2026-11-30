@@ -1,0 +1,56 @@
+
+<!-- cvResource.isLoading() est un signal fourni par rxResource
+  on l utilise pour éviter de montrer une page vide pendant la récupération des données.
+  -->
+@if (cvResource.isLoading()) {
+  <div class="d-flex align-items-center gap-2 text-muted" role="status" aria-live="polite">
+    <div class="spinner-border spinner-border-sm" aria-hidden="true"></div> Chargement...
+  </div>
+} 
+
+<!-- Gérer les erreurs 
+ cvResource.error() est un signal qui contient l'erreur lorsqu'une récupération échoue -->
+
+@else if (cvResource.error()) {
+  <div class="alert alert-danger" role="alert">
+    Impossible de charger ce CV.
+    <a routerLink="/cv">Retour à la liste</a>
+  </div>
+}
+
+<!-- Afficher les informations du CV
+ cv() : récupère la valeur actuelle du signal cv     -->
+ 
+ @else if (cv(); as currentCv) {  <!-- as currentCv : donne un nom local à cette valeur -->
+  
+  <div class="card text-center shadow-sm mx-auto" style="max-width: 420px">
+    <div class="card-body">
+      <img [src]="image()" [alt]="'Photo de ' + currentCv.firstname + ' ' + currentCv.name" class="rounded-circle mb-3" width="100" height="100" />
+      <h4>{{ currentCv.firstname }} {{ currentCv.name }}</h4>
+      <p class="text-muted">{{ currentCv.job }}</p>
+      <ul class="list-unstyled">
+        <li><strong>Id :</strong> {{ currentCv.id }}</li>
+        <li><strong>Âge :</strong> {{ currentCv.age }} ans</li>
+        <li><strong>CIN :</strong> {{ currentCv.cin }}</li>
+      </ul>
+    </div>
+    <div class="card-footer d-flex justify-content-center gap-2">
+      <a class="btn btn-secondary" routerLink="/cv">Retour</a>
+      <button type="button" class="btn btn-primary" (click)="embaucher()">Embaucher</button>
+
+
+      <!-- Bouton de suppression -->
+      <button type="button" class="btn btn-danger"
+              [disabled]="deleting()" 
+              (click)="supprimer()">
+        {{ deleting() ? 'Suppression...' : 'Delete' }}
+      </button>
+    </div>
+  </div>
+
+  <!--  lorsque le CV n'est pas trouvé -->
+} @else {
+  <div class="alert alert-secondary" role="status">
+    CV introuvable. <a routerLink="/cv">Retour à la liste</a>
+  </div>
+}

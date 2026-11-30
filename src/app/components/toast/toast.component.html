@@ -1,0 +1,11 @@
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <!-- toasts() : on LIT un signal en l'appelant comme une fonction -->
+  @for (t of toastService.toasts(); track t.id) {
+    <div class="toast show align-items-center border-0 mb-2" [class]="'text-bg-' + t.type" [attr.role]="t.type === 'danger' ? 'alert' : 'status'" aria-live="polite">
+      <div class="d-flex">
+        <div class="toast-body">{{ t.message }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Fermer la notification" (click)="toastService.remove(t.id)"></button>
+      </div>
+    </div>
+  }
+</div>

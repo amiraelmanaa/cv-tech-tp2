@@ -1,0 +1,5 @@
+<div class="d-flex align-items-center gap-3">
+  <img [src]="image()" [alt]="cv().firstname" (error)="onImageError()" class="rounded-circle" width="45" height="45" />
+  <span class="flex-grow-1">{{ cv().firstname }} {{ cv().name }}</span>
+  <a class="btn btn-sm btn-outline-primary" [routerLink]="['/cv', cv().id]">Détails</a>
+</div>

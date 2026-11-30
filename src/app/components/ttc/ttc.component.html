@@ -1,0 +1,29 @@
+<h3>TTC Calculator</h3>
+<div class="row g-3">
+  <div class="col-md-4">
+    <input type="number" class="form-control" min="0" [(ngModel)]="prixHT" />
+    <small>Prix HT</small>
+  </div>
+  <div class="col-md-4">
+    <input type="number" class="form-control" min="1" [(ngModel)]="quantite" />
+    <small>Quantité</small>
+  </div>
+  <div class="col-md-4">
+    <input type="number" class="form-control" min="0" [(ngModel)]="tva" />
+    <small>TVA (%)</small>
+  </div>
+</div>
+
+<div class="row g-3 mt-2">
+  <div class="col-md-4">
+    <div class="alert alert-info">Prix unitaire TTC : {{ prixUnitaireTTC() | currency: 'USD' }}</div>
+  </div>
+  <div class="col-md-4">
+    <div class="alert alert-success">Prix total TTC : {{ prixTotalTTC() | currency: 'USD' }}</div>
+  </div>
+  <div class="col-md-4">
+    <div class="alert alert-danger">
+      Discount : {{ montantRemise() | currency: 'USD' }} ({{ tauxRemise() * 100 }}%)
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<h3>Login</h3>
+
+<!-- novalidate : on laisse Signal Forms gérer la validation (pas le navigateur) -->
+<form (submit)="onSubmit($event)" novalidate style="max-width: 480px">
+  <div class="mb-3">
+    <label for="email" class="form-label">Email :</label>
+    <!-- is-invalid (Bootstrap) = bordure rouge, seulement si showError() -->
+    <input
+      id="email"
+      type="email"
+      class="form-control"
+      [formField]="loginForm.email"
+      [class.is-invalid]="showError(loginForm.email)"
+    />
+    @if (showError(loginForm.email)) {
+      @for (e of loginForm.email().errors(); track e.kind) {
+        <div class="invalid-feedback d-block">{{ e.message }}</div>
+      }
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password :</label>
+    <input
+      id="password"
+      type="password"
+      class="form-control"
+      [formField]="loginForm.password"
+      [class.is-invalid]="showError(loginForm.password)"
+    />
+    @if (showError(loginForm.password)) {
+      @for (e of loginForm.password().errors(); track e.kind) {
+        <div class="invalid-feedback d-block">{{ e.message }}</div>
+      }
+    }
+  </div>
+
+  <!-- Binding sur la propriété disabled : cliquable seulement si le formulaire est valide -->
+  <button type="submit" class="btn btn-success" [disabled]="loginForm().invalid() || loading()">
+    {{ loading() ? 'Connexion...' : 'Envoyer' }}
+  </button>
+</form>

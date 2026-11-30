@@ -1,0 +1,16 @@
+<h3>Color</h3>
+
+<input
+  type="text"
+  class="form-control mb-3"
+  placeholder="Écrivez une couleur : red, #ff8800, rgb(0,0,255)..."
+  [value]="inputValue()"
+  (input)="onInput($event)"
+/>
+
+<!-- [style.backgroundColor] : si la couleur est invalide, le navigateur l'ignore -->
+<div class="p-5 rounded border" [style.backgroundColor]="color()">
+  Ce div change de couleur : {{ color() }}
+</div>
+
+<button type="button" class="btn btn-secondary mt-3" (click)="reset()">Couleur par défaut</button>

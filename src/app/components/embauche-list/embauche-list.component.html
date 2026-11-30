@@ -1,0 +1,8 @@
+<h5 class="mt-4">Personnes embauchées ({{ embaucheService.embauches().length }})</h5>
+<ul class="list-group">
+  @for (cv of embaucheService.embauches(); track cv.id) {
+    <li class="list-group-item">{{ cv.firstname }} {{ cv.name }} — {{ cv.job }}</li>
+  } @empty {
+    <li class="list-group-item text-muted">Personne n'a encore été embauché.</li>
+  }
+</ul>

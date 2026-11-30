@@ -1,0 +1,29 @@
+<nav class="navbar navbar-expand navbar-light bg-light border-bottom px-3">
+  <a class="navbar-brand" routerLink="/">CvTech</a> <!-- Le lien vers l'accueil -->
+
+  <ul class="navbar-nav flex-wrap me-auto">
+    @for (l of links; track l.path) {
+      <li class="nav-item">
+        <!-- routerLink : navigation SANS rechargement de la page
+             routerLinkActive : ajoute la classe "active" au lien courant
+             exact:true : sinon '/' serait actif sur toutes les pages -->
+        <a class="nav-link" [routerLink]="l.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          {{ l.label }}
+        </a>
+      </li>
+    }
+  </ul>
+
+  <!-- auth.isLoggedIn() est un signal : le header se met à jour tout seul -->
+  <ul class="navbar-nav">
+    @if (auth.isLoggedIn()) {
+      <li class="nav-item">
+        <button type="button" class="btn btn-outline-danger btn-sm" (click)="auth.logout()">Logout</button>
+      </li>
+    } @else {
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+      </li>
+    }
+  </ul>
+</nav>

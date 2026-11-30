@@ -1,0 +1,17 @@
+<h3>Liste des CVs</h3>
+
+@if (cvService.offline()) {
+  <div class="alert alert-warning">
+    API injoignable : ce sont les CVs de secours (FakeCvs) qui sont affichés.
+  </div>
+}
+
+@if (cvService.loading()) {
+  <div class="d-flex align-items-center gap-2 text-muted">
+    <div class="spinner-border spinner-border-sm"></div> Chargement...
+  </div>
+} @else {
+  <app-cv-list [cvs]="cvService.cvs()" />
+}
+
+<app-embauche-list />

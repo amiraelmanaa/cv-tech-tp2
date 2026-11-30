@@ -1,0 +1,15 @@
+<ul class="list-group">
+  @for (cv of cvs(); track cv.id; let odd = $odd; let even = $even) {
+    <li
+      class="list-group-item"
+      [class.row-even]="even"
+      [class.row-odd]="odd"
+    >
+      <app-cv-card [cv]="cv" /> 
+    </li>
+  } @empty {
+    <li class="list-group-item text-muted">
+      Aucun CV à afficher.
+    </li>
+  }
+</ul>
